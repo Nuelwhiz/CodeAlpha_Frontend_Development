@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saved Image Gallery | CodeAlpha Task 1</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="gallery-header">
+    <div class="header-top">
+      <div>
+        <p class="eyebrow">Personal Archive</p>
+        <h1>Image Gallery</h1>
+      </div>
+      <div class="header-actions">
+        <span class="photo-count" id="photoCount">0 photos</span>
+        <button type="button" class="btn-primary" id="toggleUploadBtn">+ Add Photo</button>
+      </div>
+    </div>
+
+    <section class="upload-panel" id="uploadPanel" aria-label="Add a new photo">
+      <form class="upload-form" id="uploadForm">
+        <div class="form-group">
+          <label for="photoTitle">Title</label>
+          <input
+            type="text"
+            id="photoTitle"
+            placeholder="e.g., Lagos Sunset"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="photoCategory">Category</label>
+          <select id="photoCategory">
+            <option value="nature">Nature</option>
+            <option value="architecture">Architecture</option>
+            <option value="street">Street</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="photoFile">From PC (File)</label>
+          <input type="file" id="photoFile" accept="image/*" />
+        </div>
+
+        <div class="form-group">
+          <label for="photoUrl">Or Image URL</label>
+          <input
+            type="url"
+            id="photoUrl"
+            placeholder="https://example.com/photo.jpg"
+          />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="submitPhotoBtn">Save to Gallery</button>
+          <button type="button" class="btn-ghost" id="cancelUploadBtn">Cancel</button>
+        </div>
+      </form>
+      <p class="upload-hint" id="uploadHint">
+        Choose a file from your PC or paste an image URL. Added photos save automatically in this browser.
+      </p>
+    </section>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search saved photos by title or category..."
+          aria-label="Search saved photos"
+        />
+        <button type="button" class="clear-search" id="clearSearchBtn" aria-label="Clear search">
+          &times;
+        </button>
+      </div>
+
+      <nav class="filter-bar" aria-label="Image categories">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="nature">Nature</button>
+        <button type="button" class="filter-btn" data-filter="architecture">Architecture</button>
+        <button type="button" class="filter-btn" data-filter="street">Street</button>
+        <button type="button" class="filter-btn" data-filter="custom">Custom</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="gallery-container">
+    <!-- Dynamically populated from localStorage -->
+    <div class="gallery-grid" id="galleryGrid"></div>
+
+    <div class="empty-state" id="emptyState">
+      <p id="emptyStateText">No photos saved yet. Click "+ Add Photo" to upload from your PC or add a URL.</p>
+      <button type="button" class="btn-ghost" id="resetFiltersBtn" hidden>Reset Search &amp; Filters</button>
+    </div>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image preview">
+    <button type="button" class="lightbox-close" id="closeBtn" aria-label="Close lightbox">&times;</button>
+    <button type="button" class="lightbox-nav prev" id="prevBtn" aria-label="Previous image">&#10094;</button>
+
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption"></p>
+    </div>
+
+    <button type="button" class="lightbox-nav next" id="nextBtn" aria-label="Next image">&#10095;</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
