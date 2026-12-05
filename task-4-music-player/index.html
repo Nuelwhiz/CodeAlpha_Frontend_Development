@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Player | CodeAlpha Task 4</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="player-shell">
+    <section class="player-card" aria-label="Music Player">
+      <header class="player-top">
+        <div>
+          <span class="task-tag">Task 04</span>
+          <h1>Music Player</h1>
+        </div>
+        <label class="upload-btn" for="audioFilesInput">
+          + Add From PC
+          <input
+            type="file"
+            id="audioFilesInput"
+            accept="audio/*"
+            multiple
+            hidden
+          />
+        </label>
+      </header>
+
+      <!-- Add Song via Audio URL -->
+      <form class="url-add-form" id="addUrlForm">
+        <input
+          type="text"
+          id="songTitleInput"
+          placeholder="Song title (optional)"
+          aria-label="Song title"
+        />
+        <input
+          type="text"
+          id="songArtistInput"
+          placeholder="Artist name (optional)"
+          aria-label="Artist name"
+        />
+        <input
+          type="url"
+          id="songUrlInput"
+          placeholder="https://example.com/song.mp3"
+          aria-label="Direct audio URL"
+          required
+        />
+        <button type="submit" class="url-add-btn">Add URL</button>
+      </form>
+      <p class="url-status" id="urlStatus" aria-live="polite"></p>
+
+      <div class="player-layout">
+        <!-- Now Playing & Controls -->
+        <div class="now-playing-panel">
+          <div class="artwork-box" id="artworkBox">
+            <canvas id="visualizerCanvas" width="320" height="170" aria-label="Audio visualizer"></canvas>
+            <div class="artwork-badge" id="trackDurationBadge">0:00</div>
+          </div>
+
+          <div class="track-info-card">
+            <div class="meta-row">
+              <span class="meta-label">Title</span>
+              <h2 id="trackTitle">No song loaded</h2>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Artist</span>
+              <p id="trackArtist">Unknown Artist</p>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Duration</span>
+              <span id="trackDurationText">0:00</span>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="progress-area">
+            <div class="progress-track-wrap">
+              <div class="progress-fill" id="progressFill"></div>
+              <input
+                type="range"
+                id="seekSlider"
+                class="seek-slider"
+                min="0"
+                max="100"
+                value="0"
+                step="0.1"
+                aria-label="Song progress bar"
+              />
+            </div>
+            <div class="time-row">
+              <span id="currentTime">0:00</span>
+              <span id="durationTime">0:00</span>
+            </div>
+          </div>
+
+          <!-- Transport Controls -->
+          <div class="controls-row">
+            <button type="button" class="icon-btn" id="shuffleBtn" aria-label="Toggle shuffle">
+              Shuffle
+            </button>
+            <button type="button" class="icon-btn" id="prevBtn" aria-label="Previous song">
+              &#9198;
+            </button>
+            <button type="button" class="play-btn" id="playPauseBtn" aria-label="Play or pause">
+              &#9654;
+            </button>
+            <button type="button" class="icon-btn" id="nextBtn" aria-label="Next song">
+              &#9197;
+            </button>
+            <button type="button" class="icon-btn" id="repeatBtn" aria-label="Toggle repeat">
+              Repeat
+            </button>
+          </div>
+
+          <!-- Volume Control -->
+          <div class="volume-row">
+            <button type="button" class="mute-btn" id="muteBtn" aria-label="Mute or unmute">
+              Volume
+            </button>
+            <div class="volume-track-wrap">
+              <div class="volume-fill" id="volumeFill"></div>
+              <input
+                type="range"
+                id="volumeSlider"
+                class="volume-slider"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.8"
+                aria-label="Volume control"
+              />
+            </div>
+            <span class="volume-value" id="volumeValue">80%</span>
+          </div>
+        </div>
+
+        <!-- Playlist Queue -->
+        <aside class="playlist-panel" aria-label="Playlist">
+          <div class="playlist-header">
+            <h3>Playlist</h3>
+            <span id="queueCount">2 songs</span>
+          </div>
+
+          <div class="playlist-search">
+            <input
+              type="search"
+              id="playlistSearch"
+              placeholder="Search by song title or artist..."
+              aria-label="Search songs by title or artist"
+            />
+          </div>
+
+          <ul class="playlist-list" id="playlistList"></ul>
+
+          <div class="playlist-empty" id="playlistEmpty" hidden>
+            <p>No matching songs found.</p>
+          </div>
+        </aside>
+      </div>
+
+      <audio id="audioElement" preload="metadata"></audio>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

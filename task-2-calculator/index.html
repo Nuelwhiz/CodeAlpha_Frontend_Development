@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator | CodeAlpha Task 2</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="calculator-wrapper">
+    <section class="calculator" aria-label="Calculator">
+      <header class="calc-header">
+        <div>
+          <span class="calc-label">Task 02</span>
+          <h1>Calculator</h1>
+        </div>
+        <button
+          type="button"
+          class="sci-toggle-btn"
+          id="openSciBtn"
+          aria-haspopup="dialog"
+          aria-controls="sciPopup"
+        >
+          fx Signs
+        </button>
+      </header>
+
+      <div class="display" aria-live="polite">
+        <div class="expression" id="expression"></div>
+        <div class="output" id="output">0</div>
+      </div>
+
+      <div class="keypad" role="group" aria-label="Calculator keys">
+        <button type="button" class="key key-util" data-action="clear">AC</button>
+        <button type="button" class="key key-util" data-action="delete">DEL</button>
+        <button type="button" class="key key-util" data-action="percent">%</button>
+        <button type="button" class="key key-op" data-action="operator" data-value="/">&divide;</button>
+
+        <button type="button" class="key" data-action="digit" data-value="7">7</button>
+        <button type="button" class="key" data-action="digit" data-value="8">8</button>
+        <button type="button" class="key" data-action="digit" data-value="9">9</button>
+        <button type="button" class="key key-op" data-action="operator" data-value="*">&times;</button>
+
+        <button type="button" class="key" data-action="digit" data-value="4">4</button>
+        <button type="button" class="key" data-action="digit" data-value="5">5</button>
+        <button type="button" class="key" data-action="digit" data-value="6">6</button>
+        <button type="button" class="key key-op" data-action="operator" data-value="-">&minus;</button>
+
+        <button type="button" class="key" data-action="digit" data-value="1">1</button>
+        <button type="button" class="key" data-action="digit" data-value="2">2</button>
+        <button type="button" class="key" data-action="digit" data-value="3">3</button>
+        <button type="button" class="key key-op" data-action="operator" data-value="+">+</button>
+
+        <button type="button" class="key key-util" data-action="sign">+/-</button>
+        <button type="button" class="key" data-action="digit" data-value="0">0</button>
+        <button type="button" class="key" data-action="decimal" data-value=".">.</button>
+        <button type="button" class="key key-equals" data-action="equals">=</button>
+      </div>
+
+      <!-- Pop-up Scientific Signs Panel -->
+      <div class="sci-popup" id="sciPopup" role="dialog" aria-modal="true" aria-label="Scientific functions" hidden>
+        <div class="sci-popup-card">
+          <div class="sci-popup-header">
+            <h2>Scientific Functions</h2>
+            <div class="sci-header-actions">
+              <button type="button" class="mode-toggle" id="angleModeBtn">DEG</button>
+              <button type="button" class="close-popup-btn" id="closeSciBtn" aria-label="Close scientific functions">&times;</button>
+            </div>
+          </div>
+
+          <div class="sci-grid" id="sciGrid">
+            <button type="button" class="sci-key" data-action="unary" data-value="sin">sin</button>
+            <button type="button" class="sci-key" data-action="unary" data-value="cos">cos</button>
+            <button type="button" class="sci-key" data-action="unary" data-value="tan">tan</button>
+            <button type="button" class="sci-key" data-action="constant" data-value="pi">&pi;</button>
+            <button type="button" class="sci-key" data-action="constant" data-value="e">e</button>
+
+            <button type="button" class="sci-key" data-action="unary" data-value="ln">ln</button>
+            <button type="button" class="sci-key" data-action="unary" data-value="log">log</button>
+            <button type="button" class="sci-key" data-action="unary" data-value="sqrt">&radic;x</button>
+            <button type="button" class="sci-key" data-action="unary" data-value="sq">x&sup2;</button>
+            <button type="button" class="sci-key" data-action="operator" data-value="^">x&#696;</button>
+
+            <button type="button" class="sci-key" data-action="unary" data-value="inv">1/x</button>
+            <button type="button" class="sci-key" data-action="unary" data-value="fact">n!</button>
+            <button type="button" class="sci-key" data-action="unary" data-value="abs">|x|</button>
+            <button type="button" class="sci-key" data-action="unary" data-value="exp10">10&#739;</button>
+            <button type="button" class="sci-key sci-done" id="doneSciBtn">Done</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
